@@ -1,0 +1,112 @@
+---
+import { PAINTINGS } from "../data/paintings";
+---
+
+<section class="relative z-2 bg-[#080808] will-change-transform isolate">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-px">
+    {
+      PAINTINGS.map((p) => (
+        <button
+          class="group relative aspect-square overflow-hidden bg-[#080808] cursor-pointer text-left"
+          data-image={p.image}
+          data-title={p.title}
+          data-date={p.date}
+        >
+          <img
+            src={p.image}
+            alt={p.title}
+            loading="lazy"
+            decoding="async"
+            class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+          />
+          <div class="absolute inset-0 bg-black/0 group-hover:bg-black/55 transition-colors duration-500 ease-out" />
+          <div class="absolute inset-0 flex flex-col justify-end p-8 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-out">
+            <h3 class="font-garamond italic text-2xl text-white/95 leading-tight">
+              {p.title}
+            </h3>
+            <p class="font-sans text-xs text-white/30 mt-1.5">{p.date}</p>
+          </div>
+        </button>
+      ))
+    }
+  </div>
+</section>
+
+<!-- Modal -->
+<div
+  id="painting-modal"
+  class="fixed inset-0 z-100 flex items-center justify-center p-6 md:p-12 opacity-0 pointer-events-none transition-opacity duration-300"
+>
+  <div
+    id="modal-backdrop"
+    class="absolute inset-0 bg-black/85 backdrop-blur-sm"
+  >
+  </div>
+  <div class="relative z-10 flex flex-col items-center gap-5 max-w-3xl w-full">
+    <img
+      id="modal-image"
+      src=""
+      alt=""
+      class="max-h-[75vh] w-auto object-contain shadow-2xl scale-95 transition-transform duration-300"
+    />
+    <div class="text-center">
+      <h3
+        id="modal-title"
+        class="font-garamond italic text-2xl text-white/90 leading-tight"
+      >
+      </h3>
+      <p id="modal-date" class="font-sans text-xs text-white/30 mt-1.5"></p>
+    </div>
+  </div>
+  <button
+    id="modal-close"
+    class="absolute top-6 right-8 font-garamond text-3xl text-white/40 hover:text-white/80 transition-colors duration-200 z-10"
+    aria-label="Cerrar"
+  >
+    ×
+  </button>
+</div>
+
+<script>
+  const modal = document.getElementById("painting-modal")!;
+  const backdrop = document.getElementById("modal-backdrop")!;
+  const modalImg = document.getElementById("modal-image") as HTMLImageElement;
+  const modalTitle = document.getElementById("modal-title")!;
+  const modalDate = document.getElementById("modal-date")!;
+  const closeBtn = document.getElementById("modal-close")!;
+
+  function openModal(image: string, title: string, date: string) {
+    modalImg.src = image;
+    modalImg.alt = title;
+    modalTitle.textContent = title;
+    modalDate.textContent = date;
+    modal.classList.remove("opacity-0", "pointer-events-none");
+    // Trigger scale animation
+    requestAnimationFrame(() => {
+      modalImg.classList.remove("scale-95");
+      modalImg.classList.add("scale-100");
+    });
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeModal() {
+    modalImg.classList.remove("scale-100");
+    modalImg.classList.add("scale-95");
+    modal.classList.add("opacity-0", "pointer-events-none");
+    document.body.style.overflow = "";
+  }
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-image]")
+    .forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openModal(btn.dataset.image!, btn.dataset.title!, btn.dataset.date!);
+      });
+    });
+
+  closeBtn.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeModal();
+  });
+</script>

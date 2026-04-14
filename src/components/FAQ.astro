@@ -1,0 +1,36 @@
+---
+const items = [
+  { q: "¿Las obras están disponibles para la venta?",    a: "Sí. Cada pieza puede adquirirse directamente contactándome por mail. Los precios se informan de forma privada." },
+  { q: "¿Aceptás encargos o trabajos por comisión?",     a: "Sí, con disponibilidad limitada. Si tenés algo en mente, escribime con una descripción y lo conversamos." },
+  { q: "¿Hacés envíos al interior o al exterior?",       a: "Sí, coordino envíos a cualquier destino. Los costos y tiempos dependen del tamaño de la obra y el lugar de entrega." },
+  { q: "¿Cómo puedo ver las obras en persona?",          a: "Participo en muestras presenciales en Montevideo de forma periódica. Seguime para enterarte de las próximas fechas." },
+];
+---
+<section class="relative z-[2] bg-[#080808] w-full">
+  <div class="max-w-3xl mx-auto px-8 py-32">
+
+    <div class="flex items-center gap-4 mb-16">
+      <div class="w-6 h-px bg-white/20"></div>
+      <span class="font-sans text-xs font-medium tracking-widest text-white/30 uppercase">Preguntas frecuentes</span>
+    </div>
+
+    <div class="flex flex-col">
+      {items.map(({ q, a }) => (
+        <details class="group border-t border-white/10 last:border-b [&::-webkit-details-marker]:hidden">
+          <summary class="flex items-center justify-between gap-8 py-6 cursor-pointer list-none">
+            <span class="font-sans text-base font-light text-white/60 group-open:text-white/90 transition-colors duration-300 leading-snug">
+              {q}
+            </span>
+            <span class="font-garamond text-2xl text-white/30 shrink-0 transition-transform duration-300 ease-out group-open:rotate-45 group-open:text-white/55">
+              +
+            </span>
+          </summary>
+          <p class="font-sans text-[0.95rem] font-light text-white/40 leading-relaxed pb-6">
+            {a}
+          </p>
+        </details>
+      ))}
+    </div>
+
+  </div>
+</section>

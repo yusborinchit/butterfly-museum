@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-garamond: "Playfair Display", serif;
+  --font-sans: "Syne", sans-serif;
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.7; }
+}
+
+@keyframes hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+body {
+  background: #080808;
+  overflow-x: hidden;
+}

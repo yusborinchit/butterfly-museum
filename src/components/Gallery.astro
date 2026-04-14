@@ -1,0 +1,57 @@
+---
+import { PAINTINGS } from "../data/paintings";
+const scrollHeight = PAINTINGS.length * 160 + 100;
+---
+
+<div id="bg-layer" class="fixed inset-0 z-0 overflow-hidden">
+  <div
+    id="bg-a"
+    class="absolute -inset-15 bg-cover bg-center opacity-0 transition-opacity duration-[1400ms] ease-in-out will-change-[transform,opacity] filter-[blur(20px)_brightness(0.35)_saturate(0.8)]"
+  ></div>
+  <div
+    id="bg-b"
+    class="absolute -inset-15 bg-cover bg-center opacity-0 transition-opacity duration-[1400ms] ease-in-out will-change-[transform,opacity] filter-[blur(20px)_brightness(0.35)_saturate(0.8)]"
+  ></div>
+</div>
+
+<canvas id="gallery-canvas" class="fixed inset-0 w-full h-full z-1 block"></canvas>
+
+<div id="gallery-ui" class="opacity-0 pointer-events-none transition-opacity duration-300">
+  <div id="painting-label" class="fixed bottom-12 left-12 z-20 opacity-0">
+    <h2
+      id="label-title"
+      class="font-garamond text-4xl font-normal text-white/90 mb-1 leading-tight"
+    >
+      Cuadro Numero 1
+    </h2>
+    <p id="label-date" class="font-sans text-base text-white/30">2025</p>
+  </div>
+  <div
+    id="painting-counter"
+    data-total={PAINTINGS.length}
+    class="fixed top-8 right-10 z-20 flex items-center gap-2 font-sans text-sm tracking-widest text-white/40 pointer-events-none"
+  >
+    <span id="counter-current" class="text-white/75 text-base transition-colors duration-300">
+      01
+    </span>
+    <span class="opacity-40">—</span>
+    <span>{String(PAINTINGS.length).padStart(2, "0")}</span>
+  </div>
+  <div
+    id="drag-hint"
+    class="fixed bottom-12 right-10 z-20 opacity-0 transition-opacity duration-600 font-sans text-xs font-medium tracking-widest text-white/35 uppercase"
+  >
+    <span>drag to rotate</span>
+  </div>
+</div>
+
+<div
+  id="gallery-scroll"
+  class="relative z-1 pointer-events-none"
+  style={`height: ${scrollHeight}vh`}
+></div>
+
+<script>
+  import { initGallery } from "../scripts/gallery";
+  initGallery(document.getElementById("gallery-canvas") as HTMLCanvasElement);
+</script>
