@@ -23,3 +23,11 @@ body {
   background: #080808;
   overflow-x: hidden;
 }
+
+/* Reduce blur cost on mobile — compositing blur(20px) over a full-screen element is expensive */
+@media (max-width: 767px) {
+  #bg-a,
+  #bg-b {
+    filter: blur(8px) brightness(0.35) saturate(0.8) !important;
+  }
+}

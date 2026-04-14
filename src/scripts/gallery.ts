@@ -11,13 +11,15 @@ const CAMERA_Z = 3.5;
 const VIEW_DIST = CAMERA_Z;
 
 export function initGallery(canvas: HTMLCanvasElement) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const isMobile = window.innerWidth < 768 || navigator.maxTouchPoints > 0 && window.innerWidth < 1024;
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, alpha: true });
+  renderer.setPixelRatio(isMobile ? Math.min(window.devicePixelRatio, 1) : Math.min(window.devicePixelRatio, 2));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 0);
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = !isMobile;
+  if (!isMobile) renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = isMobile ? THREE.LinearToneMapping : THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.2;
 
   const scene = new THREE.Scene();
@@ -26,9 +28,9 @@ export function initGallery(canvas: HTMLCanvasElement) {
   const camera = new THREE.PerspectiveCamera(55, window.innerWidth / window.innerHeight, 0.01, 200);
   camera.position.set(0, 0, CAMERA_Z);
 
-  scene.add(new THREE.AmbientLight(0xffffff, 0.25));
+  scene.add(new THREE.AmbientLight(0xffffff, isMobile ? 0.6 : 0.25));
 
-  const objects = buildPaintings(scene, SPACING_X);
+  const objects = buildPaintings(scene, SPACING_X, isMobile);
   const meshes = objects.map(o => o.mesh);
   const spots = objects.map(o => o.spotlight);
   spots[0].intensity = 10;
